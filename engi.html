@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simple Responsive Website</title>
+    <meta name="description" content="A clean, single-file responsive website template." />
+
+    <style>
+        :root{
+            --bg:#0f1724;
+            --card:#0b1220;
+            --accent:#06b6d4;
+            --muted:#94a3b8;
+            --glass: rgba(255,255,255,0.03);
+            --radius:12px;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            background:
+                linear-gradient(180deg, rgba(6,182,212,0.06), rgba(99,102,241,0.02)),
+                var(--bg);
+            color:#e6eef8;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            line-height:1.45;
+            min-height:100vh;
+            padding:24px;
+        }
+
+        /* Container */
+        .container{
+            max-width:1100px;
+            margin:0 auto;
+        }
+
+        /* Header / Nav */
+        header{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:16px;
+            margin-bottom:28px;
+        }
+        .brand{
+            display:flex;
+            gap:12px;
+            align-items:center;
+            text-decoration:none;
+            color:inherit;
+        }
+        .logo{
+            width:46px;height:46px;border-radius:10px;
+            background:linear-gradient(135deg,var(--accent),#7c3aed);
+            display:flex;align-items:center;justify-content:center;
+            font-weight:700;color:#042027;font-size:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6);
+        }
+        nav{display:flex;gap:12px;align-items:center}
+        nav a{
+            color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px;
+        }
+        nav a:hover{color:#fff;background:var(--glass)}
+
+        .cta{
+            background:var(--accent); color:#042027; padding:8px 12px; border-radius:10px; text-decoration:none;
+            font-weight:600;
+        }
+
+        /* Hero */
+        .hero{
+            display:grid;
+            grid-template-columns:1fr;
+            gap:20px;
+            align-items:center;
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            padding:28px;
+            border-radius:var(--radius);
+            box-shadow:0 6px 24px rgba(2,6,23,0.6);
+            margin-bottom:24px;
+        }
+        .hero h1{ margin:0;font-size:28px; }
+        .lead{ color:var(--muted); margin-top:8px; max-width:64ch; }
+
+        .hero-actions{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap }
+
+        /* Features grid */
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:16px;
+            margin-bottom:24px;
+        }
+        .card{
+            background:var(--card); padding:16px; border-radius:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.02);
+        }
+        .card h3{margin:0 0 8px 0}
+        .muted{ color:var(--muted); font-size:14px }
+
+        /* Gallery */
+        .gallery{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:24px }
+        .thumb{ background:linear-gradient(90deg,#081126,#0c2238); padding:14px; border-radius:10px; min-height:90px; display:flex; align-items:center; justify-content:center; color:var(--muted) }
+
+        /* Contact */
+        .contact{
+            background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+            padding:18px; border-radius:12px;
+        }
+        label{ display:block; font-size:13px; margin-bottom:6px }
+        input[type="text"], input[type="email"], textarea{
+            width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit;
+        }
+        textarea{ min-height:120px; resize:vertical }
+
+        footer{ margin-top:28px; color:var(--muted); font-size:13px; text-align:center }
+
+        /* Responsiveness */
+        @media (max-width:900px){
+            .grid{ grid-template-columns:repeat(2,1fr) }
+            .gallery{ grid-template-columns:repeat(3,1fr) }
+        }
+        @media (max-width:640px){
+            header{ flex-direction:column; align-items:flex-start }
+            .hero{ padding:18px }
+            .grid{ grid-template-columns:1fr }
+            .gallery{ grid-template-columns:repeat(2,1fr) }
+            nav{ width:100%; overflow:auto }
+        }
+
+        /* small utils */
+        .small{ font-size:13px }
+        .right{ margin-left:auto }
+        .hidden{ display:none }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a class="brand" href="#">
+                <div class="logo">EN</div>
+                <div>
+                    <div style="font-weight:700">Engine Template</div>
+                    <div class="small muted">Simple responsive single-file site</div>
+                </div>
+            </a>
+
+            <nav aria-label="Primary">
+                <a href="#features">Features</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+                <a class="cta" href="#contact">Get Started</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" id="home" aria-labelledby="hero-title">
+                <div>
+                    <h1 id="hero-title">A clean website template you can edit</h1>
+                    <p class="lead">Use this single-file responsive template to build a landing page, portfolio, or small product site. Customize sections, colors and images quickly.</p>
+
+                    <div class="hero-actions">
+                        <a class="cta" href="#contact">Start a Project</a>
+                        <a href="#features">See Features</a>
+                        <a href="#gallery">View Demos</a>
+                    </div>
+                </div>
+
+                <!-- Quick stats / demo area -->
+                <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch;">
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <div style="font-size:18px;font-weight:700">Perfect for prototypes</div>
+                                <div class="muted small">Fast to edit, responsive by default</div>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:8px;font-weight:700">Free</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <div style="font-size:18px;font-weight:700">Accessible</div>
+                                <div class="muted small">Semantic HTML and keyboard-friendly</div>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:8px">v1.0</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" style="margin-top:18px">
+                <h2 style="margin:0 0 12px 0">Features</h2>
+                <div class="grid" role="list">
+                    <article class="card" role="listitem">
+                        <h3>Responsive layout</h3>
+                        <p class="muted">Works on phones, tablets and desktops with a single stylesheet.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <h3>Customizable</h3>
+                        <p class="muted">Change colors, fonts and content in one file.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <h3>Lightweight</h3>
+                        <p class="muted">No build step required — just open the file in the browser.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <h3>Contact form</h3>
+                        <p class="muted">Basic form with minimal validation for demo purposes.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <h3>Gallery</h3>
+                        <p class="muted">Use the grid to showcase screenshots, projects or products.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <h3>Starter components</h3>
+                        <p class="muted">Cards, hero, and navigation are ready to use.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="gallery" style="margin-bottom:18px">
+                <h2 style="margin:0 0 12px 0">Gallery</h2>
+                <div class="gallery">
+                    <div class="thumb">Placeholder 1</div>
+                    <div class="thumb">Placeholder 2</div>
+                    <div class="thumb">Placeholder 3</div>
+                    <div class="thumb">Placeholder 4</div>
+                    <div class="thumb">Placeholder 5</div>
+                    <div class="thumb">Placeholder 6</div>
+                    <div class="thumb">Placeholder 7</div>
+                    <div class="thumb">Placeholder 8</div>
+                </div>
+            </section>
+
+            <section id="contact" class="contact" aria-labelledby="contact-title">
+                <h2 id="contact-title" style="margin:0 0 12px 0">Contact</h2>
+
+                <form id="contactForm" onsubmit="return submitForm(event)" novalidate>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+                        <div>
+                            <label for="name">Name</label>
+                            <input id="name" name="name" type="text" required placeholder="Your name">
+                        </div>
+                        <div>
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" required placeholder="you@example.com">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:10px">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell me about your project" required></textarea>
+                    </div>
+
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <button type="submit" class="cta">Send</button>
+                        <div id="formResult" class="muted small" aria-live="polite"></div>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            &copy; <span id="year"></span> Engine Template — Built with a single HTML file.
+        </footer>
+    </div>
+
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Basic form handling: simulate a send and validate
+        function submitForm(e){
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const result = document.getElementById('formResult');
+
+            if(!name || !email || !message){
+                result.textContent = 'Please fill out all fields.';
+                return false;
+            }
+            // Simple email pattern
+            if(!/^\S+@\S+\.\S+$/.test(email)){
+                result.textContent = 'Please enter a valid email.';
+                return false;
+            }
+
+            result.textContent = 'Sending...';
+            // Simulate async send
+            setTimeout(() => {
+                result.textContent = 'Message sent — thanks!';
+                e.target.reset();
+            }, 900);
+
+            return false;
+        }
+    </script>
+</body>
+</html>

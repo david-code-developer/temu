@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Marketplace — demo</title>
+    <style>
+        :root{
+            --accent:#ff3b30;
+            --muted:#6b7280;
+            --bg:#f7fafc;
+            --card:#fff;
+            --radius:12px;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:#0f172a;line-height:1.35}
+        header{background:#fff;box-shadow:0 1px 0 rgba(15,23,42,0.05);position:sticky;top:0;z-index:50}
+        .topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px}
+        .logo{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accent)}
+        .logo .mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#ff7a62,#ff3b30);display:inline-block}
+        .search{flex:1;display:flex;align-items:center;background:#f1f5f9;padding:8px;border-radius:12px}
+        .search input{border:0;background:transparent;outline:0;padding:8px;font-size:15px;flex:1}
+        .actions{display:flex;align-items:center;gap:12px}
+        .btn{background:transparent;border:0;padding:8px;border-radius:10px;cursor:pointer}
+        .cart{position:relative}
+        .badge{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#fff;border-radius:999px;padding:4px 7px;font-size:12px}
+        main{max-width:1100px;margin:20px auto;padding:0 16px}
+        .hero{display:flex;gap:20px;align-items:center;background:linear-gradient(90deg,#fff 0,#fff 60%);padding:22px;border-radius:14px}
+        .hero .left{flex:1}
+        .hero h1{margin:0;font-size:22px}
+        .hero p{color:var(--muted);margin:8px 0 0}
+        .hero img{width:260px;border-radius:12px}
+        .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+        @media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+        @media (max-width:700px){.grid{grid-template-columns:repeat(2,1fr)} .hero{flex-direction:column} .hero img{width:100%}}
+        .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 14px rgba(2,6,23,0.06);display:flex;flex-direction:column;gap:10px}
+        .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+        .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+        .title{font-weight:600;font-size:14px}
+        .price{font-weight:700;color:var(--accent)}
+        .rating{color:goldenrod;font-size:13px}
+        .add{margin-top:auto;display:flex;gap:8px}
+        .add button{flex:1;background:var(--accent);color:#fff;border:0;padding:10px;border-radius:10px;cursor:pointer}
+        .filterbar{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+        .chip{background:#fff;padding:8px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(2,6,23,0.04);cursor:pointer}
+        footer{max-width:1100px;margin:28px auto;padding:8px 16px;color:var(--muted)}
+        /* cart modal */
+        .overlay{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center;z-index:60}
+        .cartpanel{background:#fff;width:420px;border-radius:12px;padding:16px;box-shadow:0 12px 40px rgba(2,6,23,0.3)}
+        .cart-item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f3f4f6}
+        .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+        .qty{display:flex;gap:6px;align-items:center}
+        .small{font-size:13px;color:var(--muted)}
+        .empty{padding:40px;text-align:center;color:var(--muted)}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="topbar">
+            <div class="logo" aria-label="Marketplace logo"><span class="mark" aria-hidden="true"></span><span>Market</span></div>
+            <div class="search" role="search">
+                <input id="search" placeholder="Search products, e.g. headphones" />
+                <button class="btn" id="clear">✕</button>
+            </div>
+            <div class="actions">
+                <button class="btn" id="fav" title="Favorites">♡</button>
+                <div class="cart">
+                    <button class="btn" id="openCart" title="Cart">🛒</button>
+                    <div id="cartCount" class="badge" style="display:none">0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="left">
+                <h1 id="hero-title">Discover great deals every day</h1>
+                <p>Browse thousands of products from trusted sellers. Free shipping on many items.</p>
+                <div class="filterbar" id="categories">
+                    <div class="chip" data-cat="">All</div>
+                    <div class="chip" data-cat="electronics">Electronics</div>
+                    <div class="chip" data-cat="home">Home</div>
+                    <div class="chip" data-cat="clothing">Clothing</div>
+                    <div class="chip" data-cat="beauty">Beauty</div>
+                </div>
+            </div>
+            <img src="https://picsum.photos/seed/shop/800/500" alt="Shopping banner" loading="lazy">
+        </section>
+
+        <section aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+                <div class="small" id="resultText">Showing products</div>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <label class="small">Sort</label>
+                    <select id="sort">
+                        <option value="popular">Most popular</option>
+                        <option value="price-asc">Price: Low → High</option>
+                        <option value="price-desc">Price: High → Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid" id="grid"></div>
+        </section>
+    </main>
+
+    <div class="overlay" id="overlay">
+        <div class="cartpanel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <h3 style="margin:0">Your cart</h3>
+                <button class="btn" id="closeCart">✕</button>
+            </div>
+            <div id="cartList" style="margin-top:12px;max-height:320px;overflow:auto"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+                <div><div class="small">Total</div><div id="total" style="font-weight:700;font-size:18px">$0.00</div></div>
+                <div style="display:flex;gap:8px">
+                    <button class="btn" id="clearCart">Clear</button>
+                    <button class="btn" id="checkout" style="background:var(--accent);color:#fff;padding:10px;border-radius:8px">Checkout</button>
+                </div>
+            </div>
+            <div id="cartEmptyHint" class="empty" style="display:none">Your cart is empty</div>
+        </div>
+    </div>
+
+    <footer>
+        Built as a demo marketplace. Images are placeholders.
+    </footer>
+
+    <script>
+        // demo product data
+        const products = [
+            {id:1,title:"Wireless Earbuds",price:19.99,cat:"electronics",img:"https://picsum.photos/seed/p1/400/300",rating:4.5},
+            {id:2,title:"Smart Watch",price:39.99,cat:"electronics",img:"https://picsum.photos/seed/p2/400/300",rating:4.2},
+            {id:3,title:"Kitchen Mixer",price:49.99,cat:"home",img:"https://picsum.photos/seed/p3/400/300",rating:4.6},
+            {id:4,title:"Comfy Hoodie",price:22.99,cat:"clothing",img:"https://picsum.photos/seed/p4/400/300",rating:4.1},
+            {id:5,title:"Scented Candles (3)",price:12.99,cat:"home",img:"https://picsum.photos/seed/p5/400/300",rating:4.7},
+            {id:6,title:"Makeup Kit",price:15.49,cat:"beauty",img:"https://picsum.photos/seed/p6/400/300",rating:4.3},
+            {id:7,title:"Portable Charger",price:14.99,cat:"electronics",img:"https://picsum.photos/seed/p7/400/300",rating:4.4},
+            {id:8,title:"Running Shoes",price:59.99,cat:"clothing",img:"https://picsum.photos/seed/p8/400/300",rating:4.0},
+            {id:9,title:"Bluetooth Speaker",price:29.99,cat:"electronics",img:"https://picsum.photos/seed/p9/400/300",rating:4.5},
+            {id:10,title:"Bed Sheets Set",price:34.99,cat:"home",img:"https://picsum.photos/seed/p10/400/300",rating:4.2},
+            {id:11,title:"Face Serum",price:18.50,cat:"beauty",img:"https://picsum.photos/seed/p11/400/300",rating:4.6},
+            {id:12,title:"Travel Backpack",price:42.00,cat:"clothing",img:"https://picsum.photos/seed/p12/400/300",rating:4.4},
+        ];
+
+        // cart utilities
+        const CART_KEY = 'demo_cart_v1';
+        function loadCart(){ return JSON.parse(localStorage.getItem(CART_KEY) || '{}'); }
+        function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); updateCartUI(); }
+        function addToCart(id){ const cart = loadCart(); cart[id] = (cart[id]||0)+1; saveCart(cart); }
+        function removeFromCart(id){ const cart = loadCart(); delete cart[id]; saveCart(cart); }
+        function setQty(id,qty){ const cart = loadCart(); if(qty<=0) delete cart[id]; else cart[id]=qty; saveCart(cart); }
+        function clearCart(){ localStorage.removeItem(CART_KEY); updateCartUI(); }
+
+        // DOM bindings
+        const grid = document.getElementById('grid');
+        const search = document.getElementById('search');
+        const clearBtn = document.getElementById('clear');
+        const categories = document.getElementById('categories');
+        const sortSelect = document.getElementById('sort');
+        const cartCount = document.getElementById('cartCount');
+        const overlay = document.getElementById('overlay');
+        const openCart = document.getElementById('openCart');
+        const closeCart = document.getElementById('closeCart');
+        const cartList = document.getElementById('cartList');
+        const totalEl = document.getElementById('total');
+        const cartEmptyHint = document.getElementById('cartEmptyHint');
+        const clearCartBtn = document.getElementById('clearCart');
+        const checkoutBtn = document.getElementById('checkout');
+        const resultText = document.getElementById('resultText');
+
+        // render products based on filters
+        function renderProducts(){
+            const q = (search.value||'').toLowerCase().trim();
+            const activeCatEl = categories.querySelector('.chip.active');
+            const cat = activeCatEl ? activeCatEl.dataset.cat : '';
+            let list = products.filter(p => (!cat || p.cat===cat) && (p.title.toLowerCase().includes(q) || p.cat.includes(q)));
+            const sort = sortSelect.value;
+            if(sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
+            if(sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
+            grid.innerHTML = '';
+            for(const p of list){
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img loading="lazy" alt="${escapeHtml(p.title)}" src="${p.img}">
+                    <div class="meta">
+                        <div class="title">${escapeHtml(p.title)}</div>
+                        <div class="price">$${p.price.toFixed(2)}</div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div class="rating">★ ${p.rating}</div>
+                        <div class="small">${p.cat}</div>
+                    </div>
+                    <div class="add">
+                        <button data-id="${p.id}" class="addBtn">Add to cart</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+            resultText.textContent = `Showing ${list.length} product${list.length!==1?'s':''}`;
+            // attach listeners for newly created buttons
+            grid.querySelectorAll('.addBtn').forEach(btn=>{
+                btn.addEventListener('click', ()=>{ addToCart(btn.dataset.id); });
+            });
+        }
+
+        // simple escape to avoid injection into alt/title
+        function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+        // categories click
+        categories.addEventListener('click', (e)=>{
+            const chip = e.target.closest('.chip');
+            if(!chip) return;
+            categories.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+            chip.classList.add('active');
+            renderProducts();
+        });
+        // set default active
+        categories.querySelector('.chip').classList.add('active');
+
+        // search
+        search.addEventListener('input', debounce(()=>renderProducts(), 220));
+        clearBtn.addEventListener('click', ()=>{ search.value=''; renderProducts(); });
+
+        sortSelect.addEventListener('change', renderProducts);
+
+        // cart UI
+        function updateCartUI(){
+            const cart = loadCart();
+            const ids = Object.keys(cart);
+            const count = ids.reduce((s,id)=>s + (cart[id]||0), 0);
+            if(count>0){ cartCount.style.display='block'; cartCount.textContent = count; } else cartCount.style.display='none';
+            // populate cart panel
+            cartList.innerHTML = '';
+            let total = 0;
+            if(ids.length===0){ cartEmptyHint.style.display='block'; } else cartEmptyHint.style.display='none';
+            for(const id of ids){
+                const p = products.find(pp=>String(pp.id)===String(id));
+                const qty = cart[id];
+                if(!p) continue;
+                total += p.price * qty;
+                const item = document.createElement('div');
+                item.className = 'cart-item';
+                item.innerHTML = `
+                    <img src="${p.img}" alt="${escapeHtml(p.title)}">
+                    <div style="flex:1">
+                        <div style="font-weight:600">${escapeHtml(p.title)}</div>
+                        <div class="small">$${p.price.toFixed(2)} × ${qty} = $${(p.price*qty).toFixed(2)}</div>
+                    </div>
+                    <div class="qty">
+                        <button class="btn dec" data-id="${id}">−</button>
+                        <div style="min-width:28px;text-align:center">${qty}</div>
+                        <button class="btn inc" data-id="${id}">＋</button>
+                    </div>
+                `;
+                cartList.appendChild(item);
+            }
+            totalEl.textContent = `$${total.toFixed(2)}`;
+            // attach inc/dec listeners
+            cartList.querySelectorAll('.inc').forEach(b=>b.addEventListener('click', ()=>{ setQty(b.dataset.id, (loadCart()[b.dataset.id]||0)+1); }));
+            cartList.querySelectorAll('.dec').forEach(b=>b.addEventListener('click', ()=>{ setQty(b.dataset.id, (loadCart()[b.dataset.id]||0)-1); }));
+        }
+
+        openCart.addEventListener('click', ()=>{ overlay.style.display='flex'; updateCartUI(); });
+        closeCart.addEventListener('click', ()=>{ overlay.style.display='none'; });
+        overlay.addEventListener('click', (e)=>{ if(e.target===overlay) overlay.style.display='none'; });
+
+        clearCartBtn.addEventListener('click', ()=>{ clearCart(); });
+        checkoutBtn.addEventListener('click', ()=>{ alert('Checkout demo — integrate payment to complete purchase.'); clearCart(); overlay.style.display='none'; });
+
+        // utility: debounce
+        function debounce(fn, wait=200){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), wait); }; }
+
+        // init
+        renderProducts();
+        updateCartUI();
+
+        // keyboard: "/" to focus search
+        window.addEventListener('keydown', (e)=>{
+            if(e.key === '/' && document.activeElement !== search){ e.preventDefault(); search.focus(); }
+        });
+    </script>
+</body>
+</html></div>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Acme Bank — Demo Banking Site</title>
+    <style>
+        :root{
+            --bg:#f4f7fb; --card:#fff; --primary:#0b63e5; --muted:#6b7280; --success:#10b981; --danger:#ef4444;
+            --glass: rgba(255,255,255,0.6);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        body{margin:0;background:linear-gradient(180deg,#eef4ff 0%,var(--bg) 60%); color:#0f1724; -webkit-font-smoothing:antialiased}
+        .container{max-width:1100px;margin:28px auto;padding:20px}
+        header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+        .brand{display:flex;gap:12px;align-items:center}
+        .logo{
+            width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#6236ff);
+            display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px
+        }
+        header h1{font-size:18px;margin:0}
+        header p{margin:0;color:var(--muted);font-size:13px}
+        .top-actions{display:flex;gap:8px;align-items:center}
+        button.btn{background:var(--primary);color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+        button.ghost{background:transparent;border:1px solid rgba(15,23,36,0.06);padding:8px 10px;border-radius:8px}
+        .layout{display:grid;grid-template-columns:260px 1fr;gap:18px}
+        @media(max-width:880px){.layout{grid-template-columns:1fr} .sidebar{order:2}}
+        .sidebar{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(11,99,229,0.06)}
+        nav ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+        nav a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;color:var(--muted);text-decoration:none}
+        nav a.active{background:linear-gradient(90deg,#f0f6ff,#fff);color:var(--primary);font-weight:600}
+        .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(12,18,24,0.04)}
+        .accounts{display:flex;flex-direction:column;gap:12px}
+        .acct{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(90deg,rgba(11,99,229,0.05),transparent)}
+        .acct .meta{display:flex;flex-direction:column}
+        .muted{color:var(--muted);font-size:13px}
+        .balance{font-weight:700;font-size:18px}
+        .grid-2{display:grid;grid-template-columns:1fr 360px;gap:18px}
+        @media(max-width:980px){.grid-2{grid-template-columns:1fr}}
+        form input, form select, form button, textarea{font:inherit}
+        .transfer form{display:flex;flex-direction:column;gap:8px}
+        input[type="text"], input[type="number"], select, textarea{
+            padding:10px;border-radius:8px;border:1px solid #e6e9ee;background:transparent
+        }
+        table{width:100%;border-collapse:collapse}
+        th, td{padding:10px;text-align:left;border-bottom:1px solid #f1f5f9}
+        .tx-type.credit{color:var(--success)}
+        .tx-type.debit{color:var(--danger)}
+        .small{font-size:13px;color:var(--muted)}
+        footer.small{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+        /* login modal */
+        .modal{
+            position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);
+            visibility:hidden;opacity:0;transition:opacity .18s;
+        }
+        .modal.open{visibility:visible;opacity:1}
+        .modal .sheet{width:420px;max-width:94%;background:var(--card);padding:20px;border-radius:12px}
+        .row{display:flex;gap:8px;align-items:center}
+        .spacer{flex:1}
+        .chart{height:120px;width:100%;display:block}
+        .empty{padding:28px;border-radius:10px;background:linear-gradient(180deg,#fff, #fbfdff);text-align:center;color:var(--muted)}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">AB</div>
+                <div>
+                    <h1>Acme Bank (Demo)</h1>
+                    <p class="small">Secure personal banking demo interface</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <div class="small" id="userDisplay">Not signed in</div>
+                <button class="btn" id="signInBtn">Sign in</button>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar card" aria-label="Sidebar">
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" data-view="overview">Overview</a></li>
+                        <li><a href="#" data-view="transfer">Transfer</a></li>
+                        <li><a href="#" data-view="transactions">Transactions</a></li>
+                        <li><a href="#" data-view="settings">Settings</a></li>
+                    </ul>
+                </nav>
+                <hr style="border:none;border-top:1px solid #eef2f7;margin:12px 0">
+                <div class="small">Quick actions</div>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                    <button class="ghost" id="newTransfer">New transfer</button>
+                    <button class="ghost" id="exportBtn">Export</button>
+                </div>
+            </aside>
+
+            <main>
+                <section id="overview" class="card view">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                        <div>
+                            <h2 style="margin:0">Overview</h2>
+                            <p class="small">Your accounts and recent activity</p>
+                        </div>
+                        <div class="small">Last sync: <span id="lastSync">--</span></div>
+                    </div>
+
+                    <div class="accounts" id="accountsList">
+                        <!-- account cards inserted here -->
+                    </div>
+
+                    <div style="margin-top:12px" class="card">
+                        <h3 style="margin-top:0">Spending (last 7 days)</h3>
+                        <canvas id="spendChart" class="chart" aria-label="Spending chart"></canvas>
+                    </div>
+
+                </section>
+
+                <section id="transfer" class="card view" style="display:none">
+                    <h2 style="margin-top:0">Transfer funds</h2>
+                    <div class="grid-2" style="margin-top:12px">
+                        <div class="transfer">
+                            <form id="transferForm" onsubmit="return false;">
+                                <label class="small">From account</label>
+                                <select id="fromAccount"></select>
+                                <label class="small">To (Account number)</label>
+                                <input type="text" id="toAccount" placeholder="e.g., 1234-5678" required />
+                                <label class="small">Amount</label>
+                                <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required />
+                                <label class="small">Description (optional)</label>
+                                <input type="text" id="desc" placeholder="Rent, groceries, ..." />
+                                <div class="row" style="margin-top:8px">
+                                    <button class="btn" id="sendBtn">Send</button>
+                                    <div class="spacer"></div>
+                                    <div id="transferMsg" class="small"></div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div>
+                            <div class="card small">
+                                <div style="display:flex;justify-content:space-between;align-items:center">
+                                    <div>
+                                        <div class="muted">Available balance</div>
+                                        <div class="balance" id="availableBalance">$0.00</div>
+                                    </div>
+                                    <div class="small">Verified</div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:12px" class="card small">
+                                <div class="muted">Recent transfers</div>
+                                <div id="recentTransfers" style="margin-top:8px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="transactions" class="card view" style="display:none">
+                    <h2 style="margin-top:0">Transactions</h2>
+                    <div style="margin-top:12px">
+                        <table aria-describedby="transaction list">
+                            <thead>
+                                <tr><th>Date</th><th>Description</th><th>Account</th><th>Amount</th></tr>
+                            </thead>
+                            <tbody id="txTable">
+                                <!-- tx rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="settings" class="card view" style="display:none">
+                    <h2 style="margin-top:0">Settings</h2>
+                    <div class="small">Local demo settings</div>
+                    <div style="margin-top:12px">
+                        <button class="ghost" id="resetBtn">Reset demo data</button>
+                    </div>
+                </section>
+
+                <footer class="small">This is a demo banking UI — no real money involved.</footer>
+            </main>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal" aria-hidden="true">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div>
+                    <h3 id="loginTitle" style="margin:0">Sign in to Acme Bank</h3>
+                    <div class="small">Use any username/password for demo</div>
+                </div>
+                <button class="ghost" id="closeModal">Close</button>
+            </div>
+
+            <form id="loginForm" onsubmit="return false;">
+                <label class="small">Username</label>
+                <input type="text" id="username" required />
+                <label class="small">Password</label>
+                <input type="password" id="password" required />
+                <div style="margin-top:12px;display:flex;gap:8px">
+                    <button class="btn" id="loginBtn">Sign in</button>
+                    <button class="ghost" id="demoLogin">Demo user</button>
+                </div>
+                <div id="loginMsg" class="small" style="margin-top:8px;color:var(--danger)"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Simple demo banking UI - client side only
+        const defaultData = {
+            user: null,
+            lastSync: null,
+            accounts: [
+                { id: 'chk-001', name: 'Checking', number: '1001-CHK', balance: 4280.55, currency: 'USD' },
+                { id: 'sav-001', name: 'Savings', number: '2001-SAV', balance: 12350.00, currency: 'USD' }
+            ],
+            transactions: [
+                { id:'t1', date: daysAgo(1), desc:'Coffee shop', account:'1001-CHK', amount:-4.50 },
+                { id:'t2', date: daysAgo(2), desc:'Salary', account:'1001-CHK', amount:2500 },
+                { id:'t3', date: daysAgo(3), desc:'Rent', account:'1001-CHK', amount:-1200 },
+                { id:'t4', date: daysAgo(4), desc:'Interest', account:'2001-SAV', amount:4.75 }
+            ]
+        };
+
+        function daysAgo(n){ const d = new Date(); d.setDate(d.getDate()-n); return d.toISOString(); }
+
+        // storage helpers
+        function loadData(){
+            const raw = localStorage.getItem('demoBank');
+            if(raw) return JSON.parse(raw);
+            const seed = {...defaultData, lastSync:new Date().toISOString()};
+            localStorage.setItem('demoBank', JSON.stringify(seed));
+            return seed;
+        }
+        function saveData(data){ localStorage.setItem('demoBank', JSON.stringify(data)); }
+
+        // state
+        let state = loadData();
+
+        // UI references
+        const accountsList = document.getElementById('accountsList');
+        const txTable = document.getElementById('txTable');
+        const spendChart = document.getElementById('spendChart');
+        const lastSync = document.getElementById('lastSync');
+        const userDisplay = document.getElementById('userDisplay');
+        const signInBtn = document.getElementById('signInBtn');
+        const loginModal = document.getElementById('loginModal');
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginMsg = document.getElementById('loginMsg');
+        const demoLogin = document.getElementById('demoLogin');
+        const closeModal = document.getElementById('closeModal');
+        const navLinks = document.querySelectorAll('nav a');
+        const views = document.querySelectorAll('.view');
+        const fromAccountSelect = document.getElementById('fromAccount');
+        const transferForm = document.getElementById('transferForm');
+        const sendBtn = document.getElementById('sendBtn');
+        const transferMsg = document.getElementById('transferMsg');
+        const availableBalance = document.getElementById('availableBalance');
+        const recentTransfers = document.getElementById('recentTransfers');
+        const newTransfer = document.getElementById('newTransfer');
+        const txSection = document.getElementById('transactions');
+        const resetBtn = document.getElementById('resetBtn');
+        const exportBtn = document.getElementById('exportBtn');
+
+        // init
+        renderAll();
+
+        // Event listeners
+        signInBtn.addEventListener('click', ()=> openModal());
+        closeModal.addEventListener('click', ()=> closeModalFn());
+        demoLogin.addEventListener('click', (e)=> { e.preventDefault(); demoSignIn(); });
+        loginForm.addEventListener('submit', (e)=> { e.preventDefault(); handleSignIn(); });
+        navLinks.forEach(a => a.addEventListener('click', (e)=> {
+            e.preventDefault();
+            navLinks.forEach(x=>x.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+            showView(e.currentTarget.dataset.view);
+        }));
+        newTransfer.addEventListener('click', ()=> showView('transfer'));
+        sendBtn.addEventListener('click', processTransfer);
+        resetBtn.addEventListener('click', ()=> { if(confirm('Reset demo data?')) { localStorage.removeItem('demoBank'); state = loadData(); renderAll(); }});
+        exportBtn.addEventListener('click', ()=> {
+            const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'acme-bank-demo.json'; a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        function openModal(){ loginModal.classList.add('open'); loginModal.setAttribute('aria-hidden','false'); }
+        function closeModalFn(){ loginModal.classList.remove('open'); loginModal.setAttribute('aria-hidden','true'); }
+
+        function demoSignIn(){
+            state.user = {name:'Demo User', username:'demo'};
+            state.lastSync = new Date().toISOString();
+            saveData(state);
+            closeModalFn();
+            renderAll();
+        }
+
+        function handleSignIn(){
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value;
+            if(!u || !p){ loginMsg.textContent = 'Provide username and password'; return; }
+            // demo auth: accept any credentials
+            state.user = {name:u, username:u};
+            state.lastSync = new Date().toISOString();
+            saveData(state);
+            loginMsg.textContent = '';
+            closeModalFn();
+            renderAll();
+        }
+
+        function showView(name){
+            views.forEach(v => v.style.display = (v.id === name) ? '' : 'none');
+            if(name === 'transactions') renderTransactions();
+            if(name === 'overview') drawChart();
+        }
+
+        function renderAll(){
+            // header
+            userDisplay.textContent = state.user ? state.user.name : 'Not signed in';
+            signInBtn.textContent = state.user ? 'Sign out' : 'Sign in';
+            if(state.user){
+                signInBtn.onclick = ()=> { state.user = null; saveData(state); renderAll(); };
+            } else {
+                signInBtn.onclick = ()=> openModal();
+            }
+
+            lastSync.textContent = state.lastSync ? new Date(state.lastSync).toLocaleString() : '--';
+            renderAccounts();
+            renderFromOptions();
+            renderTransactions();
+            renderRecentTransfers();
+            drawChart();
+            updateAvailableBalance();
+        }
+
+        function renderAccounts(){
+            accountsList.innerHTML = '';
+            state.accounts.forEach(acct => {
+                const el = document.createElement('div');
+                el.className = 'acct';
+                el.innerHTML = `
+                    <div class="meta">
+                        <div style="font-weight:600">${escapeHtml(acct.name)}</div>
+                        <div class="small">${escapeHtml(acct.number)}</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="small">Balance</div>
+                        <div class="balance">${formatCurrency(acct.balance, acct.currency)}</div>
+                    </div>
+                `;
+                accountsList.appendChild(el);
+            });
+        }
+
+        function renderFromOptions(){
+            fromAccountSelect.innerHTML = '';
+            state.accounts.forEach(a=>{
+                const opt = document.createElement('option'); opt.value = a.id; opt.textContent = `${a.name} • ${formatCurrency(a.balance, a.currency)}`;
+                fromAccountSelect.appendChild(opt);
+            });
+        }
+
+        function updateAvailableBalance(){
+            const fromId = fromAccountSelect.value || (state.accounts[0] && state.accounts[0].id);
+            const acct = state.accounts.find(a=>a.id===fromId);
+            availableBalance.textContent = acct ? formatCurrency(acct.balance, acct.currency) : '$0.00';
+        }
+
+        fromAccountSelect.addEventListener('change', updateAvailableBalance);
+
+        function processTransfer(){
+            transferMsg.textContent = '';
+            const fromId = fromAccountSelect.value;
+            const toAccount = document.getElementById('toAccount').value.trim();
+            const amount = parseFloat(document.getElementById('amount').value);
+            const desc = document.getElementById('desc').value.trim() || 'Transfer';
+            if(!fromId || !toAccount || !amount || amount<=0){ transferMsg.textContent = 'Provide valid details'; return; }
+            const fromAcct = state.accounts.find(a=>a.id===fromId);
+            if(!fromAcct){ transferMsg.textContent = 'Invalid from account'; return; }
+            if(amount > fromAcct.balance){ transferMsg.textContent = 'Insufficient funds'; return; }
+            // perform transfer (demo: to external account - funds deducted)
+            fromAcct.balance = +(fromAcct.balance - amount).toFixed(2);
+            const tx = {
+                id: 'tx-'+Math.random().toString(36).slice(2,9),
+                date: new Date().toISOString(),
+                desc: `${desc} → ${toAccount}`,
+                account: fromAcct.number,
+                amount: -amount
+            };
+            state.transactions.unshift(tx);
+            state.lastSync = new Date().toISOString();
+            saveData(state);
+            renderAll();
+            transferMsg.style.color = 'var(--success)';
+            transferMsg.textContent = 'Transfer complete';
+            setTimeout(()=> transferMsg.textContent = '', 3000);
+            transferForm.reset();
+        }
+
+        function renderTransactions(){
+            txTable.innerHTML = '';
+            state.transactions.slice(0,100).forEach(tx=>{
+                const tr = document.createElement('tr');
+                const val = tx.amount;
+                tr.innerHTML = `<td class="small">${new Date(tx.date).toLocaleString()}</td>
+                                                <td>${escapeHtml(tx.desc)}</td>
+                                                <td class="small">${escapeHtml(tx.account)}</td>
+                                                <td><span class="tx-type ${val>=0?'credit':'debit'}">${val>=0?'+':'-'}${formatCurrency(Math.abs(val))}</span></td>`;
+                txTable.appendChild(tr);
+            });
+        }
+
+        function renderRecentTransfers(){
+            recentTransfers.innerHTML = '';
+            const items = state.transactions.filter(t=>t.amount<0).slice(0,4);
+            if(items.length===0){ recentTransfers.innerHTML = '<div class="empty">No recent transfers</div>'; return; }
+            items.forEach(t=>{
+                const el = document.createElement('div');
+                el.style.padding = '8px 0';
+                el.innerHTML = `<div style="display:flex;justify-content:space-between"><div class="small">${escapeHtml(t.desc)}</div><div class="small">${formatCurrency(Math.abs(t.amount))}</div></div>`;
+                recentTransfers.appendChild(el);
+            });
+        }
+
+        // chart - simple bar chart with canvas
+        function drawChart(){
+            const canvas = spendChart;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width = canvas.clientWidth;
+            const h = canvas.height = canvas.clientHeight;
+            ctx.clearRect(0,0,w,h);
+            // aggregate last 7 days spending (absolute debit amounts)
+            const days = Array.from({length:7}).map((_,i)=>{
+                const date = new Date(); date.setDate(date.getDate() - i);
+                const key = date.toISOString().slice(0,10);
+                return { key, label: date.toLocaleDateString(undefined,{weekday:'short'}), total:0 };
+            }).reverse();
+
+            state.transactions.forEach(t=>{
+                const d = t.date.slice(0,10);
+                const day = days.find(x=>x.key===d);
+                if(day && t.amount < 0) day.total += Math.abs(t.amount);
+            });
+            const max = Math.max(10, ...days.map(d=>d.total));
+            const padding = 12;
+            const gap = (w - padding*2) / days.length;
+            ctx.fillStyle = '#eef6ff';
+            ctx.fillRect(0,0,w,h);
+            days.forEach((d,i)=>{
+                const x = padding + i*gap + 8;
+                const bw = Math.max(8, gap - 16);
+                const ph = (d.total / max) * (h - 40);
+                ctx.fillStyle = 'linear-gradient(180deg,#0b63e5,#6236ff)';
+                // shadow
+                ctx.fillStyle = '#dbeefe';
+                ctx.fillRect(x, h - 20 - ph, bw, ph);
+                // label
+                ctx.fillStyle = 'var(--muted)';
+                ctx.font = '12px Inter, system-ui, sans-serif';
+                ctx.fillText(d.label, x, h - 2);
+            });
+        }
+
+        // utilities
+        function formatCurrency(n, currency='USD'){
+            const formatter = new Intl.NumberFormat(undefined, {style:'currency', currency});
+            return formatter.format(n);
+        }
+        function escapeHtml(s){ return String(s).replace(/[&<>"']/g, (m)=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+        // ensure small interactions update UI
+        document.addEventListener('visibilitychange', ()=> {
+            if(!document.hidden){
+                state = loadData();
+                renderAll();
+            }
+        });
+
+        // initial view
+        showView('overview');
+    </script>
+</body>
+</html></div></form></section></div>

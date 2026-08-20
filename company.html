@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Temu — Company</title>
+    <meta name="description" content="Temu — Professional services and solutions.">
+    <style>
+        :root{
+            --bg:#0f1724; --card:#0b1220; --accent:#3dd6c9; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+            --maxw:1100px; --radius:12px; --fw: 600;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0; font-family:Inter, Roboto, system-ui, -apple-system, "Segoe UI", Arial;
+            background:linear-gradient(180deg,#071427 0%, #071a2a 50%);
+            color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+            line-height:1.45;
+        }
+        .wrap{max-width:var(--maxw); margin:32px auto; padding:24px;}
+        header{ 
+            display:flex; align-items:center; justify-content:space-between; gap:16px;
+            padding:12px; background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+            border-radius:14px; backdrop-filter: blur(6px);
+            border:1px solid rgba(255,255,255,0.03);
+        }
+        .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+        .logo{
+            width:44px; height:44px; border-radius:10px; display:grid; place-items:center;
+            background:linear-gradient(135deg,var(--accent),#5ad7ff); color:#042020; font-weight:800;
+            box-shadow:0 6px 18px rgba(61,214,201,0.12);
+        }
+        nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:500}
+        .cta{margin-left:18px; padding:8px 14px; background:var(--accent); color:#022; border-radius:10px; font-weight:700; text-decoration:none}
+        main{margin-top:28px}
+        .hero{
+            display:grid; grid-template-columns:1fr 380px; gap:28px; align-items:center;
+        }
+        .hero .panel{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            padding:28px; border-radius:14px; border:1px solid rgba(255,255,255,0.03);
+        }
+        h1{margin:0 0 12px 0; font-size:28px}
+        p.lead{color:var(--muted); margin:0 0 18px 0}
+        .features{display:flex; gap:12px; flex-wrap:wrap}
+        .feature{background:var(--glass); padding:12px; border-radius:10px; color:var(--muted); font-weight:600; font-size:14px}
+        .card{background:var(--card); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+        .contact-card{display:flex; flex-direction:column; gap:12px}
+        input,textarea,button,select{
+            font:inherit; color:inherit; background:transparent; border:1px solid rgba(255,255,255,0.06);
+            padding:10px 12px; border-radius:8px; outline:none;
+        }
+        input:focus,textarea:focus,select:focus{border-color:rgba(61,214,201,0.5); box-shadow:0 6px 18px rgba(61,214,201,0.06)}
+        textarea{min-height:110px; resize:vertical}
+        .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+        .service{padding:16px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+        .service h4{margin:8px 0 6px 0}
+        .team{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+        .member{display:flex; gap:12px; align-items:center; padding:12px; border-radius:10px; background:var(--glass)}
+        .avatar{width:56px; height:56px; border-radius:10px; display:grid; place-items:center; font-weight:800; color:#042; background:linear-gradient(135deg,#ffd27a,#ffb86b)}
+        footer{margin-top:28px; padding:18px; border-radius:12px; background:linear-gradient(0deg, rgba(255,255,255,0.01), transparent); display:flex; justify-content:space-between; align-items:center}
+        .muted{color:var(--muted)}
+        /* responsive */
+        @media (max-width:980px){
+            .hero{grid-template-columns:1fr}
+            .grid-3{grid-template-columns:repeat(2,1fr)}
+            .team{grid-template-columns:repeat(2,1fr)}
+            nav a{display:none}
+        }
+        @media (max-width:560px){
+            .grid-3{grid-template-columns:1fr}
+            .team{grid-template-columns:1fr}
+            header{padding:10px}
+            .wrap{padding:12px; margin:18px auto}
+        }
+        /* small utilities */
+        .right{margin-left:auto}
+        .btn{display:inline-block; padding:10px 14px; background:var(--accent); color:#022; border-radius:10px; font-weight:700; text-decoration:none; border:none; cursor:pointer}
+        .small{font-size:13px}
+    </style>
+</head>
+<body>
+    <div class="wrap" role="main">
+        <header>
+            <a class="brand" href="#" aria-label="Home">
+                <div class="logo">Tm</div>
+                <div>
+                    <div style="font-weight:800">Temu</div>
+                    <div class="muted small">Strategy • Design • Engineering</div>
+                </div>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#team">Team</a>
+                <a href="#contact">Contact</a>
+                <a class="cta" href="#contact">Get Started</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" aria-label="Introduction">
+                <div class="panel card">
+                    <h1>Solutions that scale your business</h1>
+                    <p class="lead">We combine product strategy, design, and engineering to help teams ship faster and build products people love.</p>
+                    <div class="features" aria-hidden="true">
+                        <div class="feature">Product Strategy</div>
+                        <div class="feature">UX & Design</div>
+                        <div class="feature">Web & Mobile</div>
+                        <div class="feature">Cloud Infrastructure</div>
+                    </div>
+
+                    <div style="margin-top:18px; display:flex; gap:10px; align-items:center;">
+                        <a class="btn" href="#contact">Start a Project</a>
+                        <a class="small muted" href="#services">See services →</a>
+                    </div>
+
+                    <div style="margin-top:20px" class="muted small">
+                        Trusted by startups and enterprises — delivery focused, design-led.
+                    </div>
+                </div>
+
+                <aside class="card contact-card" aria-labelledby="contactHeading">
+                    <div>
+                        <div id="contactHeading" style="font-weight:700">Request a consultation</div>
+                        <div class="muted small">Fill the form and we'll get back within 1 business day.</div>
+                    </div>
+
+                    <form id="leadForm" onsubmit="return handleSubmit(event)">
+                        <input id="name" name="name" type="text" placeholder="Your name" required />
+                        <input id="email" name="email" type="email" placeholder="Email address" required />
+                        <input id="company" name="company" type="text" placeholder="Company (optional)" />
+                        <select id="budget" name="budget" aria-label="Budget">
+                            <option value="">Project budget</option>
+                            <option value="under10k">Under $10k</option>
+                            <option value="10k-50k">$10k–$50k</option>
+                            <option value="50kplus">$50k+</option>
+                        </select>
+                        <textarea id="message" name="message" placeholder="Brief description"></textarea>
+                        <div style="display:flex; gap:8px; margin-top:8px;">
+                            <button class="btn" type="submit">Send request</button>
+                            <button type="button" class="small" onclick="clearForm()">Clear</button>
+                        </div>
+                        <div id="formMsg" class="muted small" style="margin-top:8px"></div>
+                    </form>
+
+                </aside>
+            </section>
+
+            <section id="about" style="margin-top:26px" class="card">
+                <h2 style="margin:0 0 8px 0">About Temu</h2>
+                <p class="muted">We are a cross-functional team focused on solving complex problems with simple, measurable solutions. We partner with product leaders, founders, and engineering teams to accelerate outcomes from concept to production.</p>
+            </section>
+
+            <section id="services" style="margin-top:18px">
+                <h3 style="margin:0 0 12px 0">Services</h3>
+                <div class="grid-3">
+                    <div class="service card">
+                        <strong>Product & Strategy</strong>
+                        <p class="muted small">User research, roadmaps, product discovery and prioritization.</p>
+                    </div>
+                    <div class="service card">
+                        <strong>Design & UX</strong>
+                        <p class="muted small">Interaction design, visual systems, and accessibility-first UI.</p>
+                    </div>
+                    <div class="service card">
+                        <strong>Engineering</strong>
+                        <p class="muted small">Web, mobile, APIs, and cloud-native infrastructure with CI/CD.</p>
+                    </div>
+                    <div class="service card">
+                        <strong>Data & Analytics</strong>
+                        <p class="muted small">Measurement strategy, dashboards, and experimentation.</p>
+                    </div>
+                    <div class="service card">
+                        <strong>Security & Ops</strong>
+                        <p class="muted small">Secure architecture, monitoring, and incident readiness.</p>
+                    </div>
+                    <div class="service card">
+                        <strong>Ongoing Support</strong>
+                        <p class="muted small">Staff augmentation, maintenance, and roadmap execution.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="team" style="margin-top:18px">
+                <h3 style="margin:0 0 12px 0">Team</h3>
+                <div class="team">
+                    <div class="member card">
+                        <div class="avatar" aria-hidden="true">AL</div>
+                        <div>
+                            <div style="font-weight:700">Alex Lane</div>
+                            <div class="muted small">Founder & CEO</div>
+                        </div>
+                    </div>
+                    <div class="member card">
+                        <div class="avatar" style="background:linear-gradient(135deg,#c7f9fb,#a1dff8)">MS</div>
+                        <div>
+                            <div style="font-weight:700">Maya Singh</div>
+                            <div class="muted small">Head of Design</div>
+                        </div>
+                    </div>
+                    <div class="member card">
+                        <div class="avatar" style="background:linear-gradient(135deg,#ffd1d1,#ffbcbc)">RJ</div>
+                        <div>
+                            <div style="font-weight:700">R. Jones</div>
+                            <div class="muted small">Principal Engineer</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" style="margin-top:18px" class="card">
+                <h3 style="margin:0 0 8px 0">Contact</h3>
+                <p class="muted small" style="margin:0 0 12px 0">Email: hello@temu.example • Phone: +1 (555) 123-4567</p>
+
+                <div style="display:grid; grid-template-columns:1fr 320px; gap:12px;">
+                    <form onsubmit="return handleSubmit(event)" style="display:flex; flex-direction:column; gap:10px;">
+                        <input id="cname" name="cname" type="text" placeholder="Your full name" required />
+                        <input id="cemail" name="cemail" type="email" placeholder="Email" required />
+                        <textarea id="cmsg" name="cmsg" placeholder="How can we help?" required></textarea>
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn" type="submit">Send message</button>
+                            <button type="button" class="small" onclick="clearContact()">Clear</button>
+                        </div>
+                        <div id="contactMsg" class="muted small"></div>
+                    </form>
+
+                    <div class="card" style="padding:12px;">
+                        <div style="height:200px; border-radius:10px; background:linear-gradient(180deg,#081421,#022233); display:grid; place-items:center;">
+                            <div class="muted small">Map placeholder</div>
+                        </div>
+
+                        <div style="margin-top:12px" class="muted small">
+                            Office: 321 Market St, City, Country<br>
+                            Hours: Mon–Fri 9:00–18:00
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="small muted">© <span id="year"></span> Temu — All rights reserved</div>
+            <div class="muted small">Follow:
+                <a href="#" style="color:var(--muted); margin-left:8px; text-decoration:none">LinkedIn</a>
+                <a href="#" style="color:var(--muted); margin-left:8px; text-decoration:none">Twitter</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // small helpers: simulate form submit, validate minimal fields
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function showMsg(el, txt, ok=true){
+            el.textContent = txt;
+            el.style.color = ok ? 'var(--accent)' : '#ffb4b4';
+            setTimeout(()=>{ if (el.textContent===txt) el.textContent=''; }, 4500);
+        }
+
+        function handleSubmit(e){
+            e.preventDefault();
+            const form = e.target;
+            // support both lead form and contact form
+            const name = form.querySelector('input[type="text"], input[name="name"], input[name="cname"]');
+            const email = form.querySelector('input[type="email"], input[name="email"], input[name="cemail"]');
+            const msgEl = (form.id === 'leadForm') ? document.getElementById('formMsg') : document.getElementById('contactMsg');
+
+            if (!name.value.trim() || !email.value.trim()){
+                showMsg(msgEl, 'Please provide name and email', false);
+                return false;
+            }
+            // simulate async submit
+            showMsg(msgEl, 'Sending...');
+            setTimeout(()=>{
+                showMsg(msgEl, 'Thanks! We will contact you soon.');
+                form.reset();
+            }, 900);
+            return false;
+        }
+
+        function clearForm(){ document.getElementById('leadForm').reset(); document.getElementById('formMsg').textContent = ''; }
+        function clearContact(){ const f = document.querySelector('#contact form') || document.querySelector('#contact form'); if(f) f.reset(); document.getElementById('contactMsg').textContent=''; }
+    </script>
+</body>
+</html></div>

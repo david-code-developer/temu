@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MniePoint — Simple Landing</title>
+    <meta name="description" content="MniePoint — small, clean single-page website for your project." />
+    <style>
+        :root{
+            --bg:#0f1724; --card:#0b1220; --muted:#9aa6b2; --accent:#06b6d4; --glass:rgba(255,255,255,0.03);
+            --radius:12px; --fw-medium:600;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0; background:linear-gradient(180deg,#071426 0%, #071a2a 100%);
+            color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+            padding:32px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:16px;
+        }
+        .container{
+            width:100%; max-width:1100px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:var(--radius); padding:28px; box-shadow:0 10px 30px rgba(3,7,18,0.6);
+            display:grid; grid-template-columns:1fr 420px; gap:24px; align-items:start;
+        }
+
+        header{display:flex;align-items:center;gap:12px}
+        .logo{
+            width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+            background:linear-gradient(135deg,var(--accent),#8b5cf6); flex:0 0 56px; font-weight:700;
+            box-shadow:0 6px 18px rgba(6,182,212,0.12), inset 0 -6px 18px rgba(0,0,0,0.12)
+        }
+        h1{margin:0;font-size:20px}
+        p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+        .hero{
+            padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+        }
+        .features{margin-top:18px;display:grid;gap:12px}
+        .feature{
+            display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:var(--glass);
+            border:1px solid rgba(255,255,255,0.02)
+        }
+        .feature .ico{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center}
+        .feature h3{margin:0;font-size:15px}
+        .feature p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+        /* right column (card) */
+        .card{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.03);
+            display:flex;flex-direction:column;gap:12px;
+            min-height:320px;
+        }
+        .plan{display:flex;align-items:center;justify-content:space-between}
+        .price{font-weight:700;font-size:20px}
+        .cta{
+            margin-top:8px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7c3aed);
+            color:#042027;border:none;cursor:pointer;font-weight:600
+        }
+        form{display:flex;flex-direction:column;gap:10px}
+        label{font-size:13px;color:var(--muted)}
+        input[type="text"], input[type="email"], textarea{
+            width:100%; padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+            background:transparent;color:inherit;font-size:14px
+        }
+        textarea{min-height:90px;resize:vertical}
+        .muted{font-size:12px;color:var(--muted)}
+
+        footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+        @media (max-width:920px){
+            .container{grid-template-columns:1fr; padding:20px}
+            .card{order:2}
+        }
+    </style>
+</head>
+<body>
+    <main class="container" role="main">
+        <section>
+            <header>
+                <div class="logo" aria-hidden="true">MP</div>
+                <div>
+                    <h1>MniePoint</h1>
+                    <p class="lead">A clean, minimal landing page — customize for your project.</p>
+                </div>
+            </header>
+
+            <div class="hero" aria-labelledby="overview">
+                <h2 id="overview" style="margin:0 0 8px">Overview</h2>
+                <p class="muted" style="margin:0 0 12px">MniePoint is a lightweight single-page template for showcasing features, pricing, and collecting early interest.</p>
+
+                <div class="features" aria-hidden="false">
+                    <div class="feature">
+                        <div class="ico" aria-hidden="true">⚡</div>
+                        <div>
+                            <h3>Fast & Lightweight</h3>
+                            <p>Optimized HTML/CSS with no dependencies — loads instantly.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="ico" aria-hidden="true">🎯</div>
+                        <div>
+                            <h3>Clear Purpose</h3>
+                            <p>Built for a focused message: explain, sell, collect interest.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="ico" aria-hidden="true">🔧</div>
+                        <div>
+                            <h3>Easy to Customize</h3>
+                            <p>Simple styles, modular structure — adapt quickly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:16px;color:var(--muted);font-size:13px">Use the form on the right to capture signups or demo requests.</div>
+        </section>
+
+        <aside class="card" aria-labelledby="signup">
+            <div>
+                <div class="plan">
+                    <div>
+                        <div style="color:var(--muted);font-size:13px">Early Access</div>
+                        <div class="price">$0 — Beta</div>
+                    </div>
+                    <div class="muted" style="font-size:12px">Limited spots</div>
+                </div>
+            </div>
+
+            <form id="signupForm" aria-labelledby="signup" novalidate>
+                <h3 id="signup" style="margin:0">Join the waitlist</h3>
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required />
+
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+                <label for="note">What are you looking for? <span class="muted">(optional)</span></label>
+                <textarea id="note" name="note" placeholder="Short note or use case"></textarea>
+
+                <button type="submit" class="cta">Get Early Access</button>
+
+                <div id="msg" class="muted" role="status" aria-live="polite"></div>
+            </form>
+
+            <footer>
+                <div>Privacy-first • No spam</div>
+                <div style="font-size:12px">v0.1</div>
+            </footer>
+        </aside>
+    </main>
+
+    <script>
+        // Lightweight client behavior: simple validation + simulated submit
+        (function(){
+            const form = document.getElementById('signupForm');
+            const msg = document.getElementById('msg');
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                msg.textContent = '';
+                const name = form.name.value.trim();
+                const email = form.email.value.trim();
+                if(!name || !email){
+                    msg.textContent = 'Please provide both name and email.';
+                    return;
+                }
+                if(!/^\S+@\S+\.\S+$/.test(email)){
+                    msg.textContent = 'Please enter a valid email address.';
+                    return;
+                }
+
+                // Simulate network request
+                msg.textContent = 'Submitting...';
+                form.querySelector('button').disabled = true;
+                setTimeout(() => {
+                    msg.textContent = 'Thanks! You are on the waitlist — we will email you soon.';
+                    form.reset();
+                    form.querySelector('button').disabled = false;
+                }, 900);
+            });
+        })();
+    </script>
+</body>
+</html></aside></div>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Delish — Food & Restaurant</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0f1724;
+            --card:#0b1220;
+            --muted:#98a0b3;
+            --accent:#ff6b35;
+            --glass: rgba(255,255,255,0.04);
+            --max-w:1100px;
+            --radius:12px;
+            color-scheme: dark;
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+            background:
+                radial-gradient(1200px 600px at 10% 10%, rgba(255,107,53,0.06), transparent 8%),
+                radial-gradient(900px 400px at 90% 90%, rgba(255,107,53,0.03), transparent 8%),
+                var(--bg);
+            color:#e6eef8;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            padding:32px 20px;
+        }
+
+        .container{max-width:var(--max-w);margin:0 auto}
+        header{
+            display:flex;
+            gap:20px;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:28px;
+        }
+        .brand{
+            display:flex;
+            gap:12px;
+            align-items:center;
+            text-decoration:none;
+            color:inherit;
+        }
+        .logo{
+            width:48px;height:48px;border-radius:10px;
+            background:linear-gradient(135deg,var(--accent),#ffb48a);
+            display:grid;place-items:center;font-weight:800;color:#10203a;
+            box-shadow:0 6px 20px rgba(0,0,0,0.4);
+        }
+        nav{display:flex;gap:16px;align-items:center}
+        .nav-links{display:flex;gap:12px}
+        a.btn{
+            color:var(--muted);
+            text-decoration:none;
+            padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;
+        }
+        a.cta{
+            background:linear-gradient(90deg,var(--accent),#ff9c6a);
+            color:#0d1022;padding:10px 14px;border-radius:12px;font-weight:700;text-decoration:none;
+            box-shadow:0 6px 18px rgba(255,107,53,0.12);
+        }
+
+        /* Hero */
+        .hero{
+            display:grid;
+            grid-template-columns:1fr 420px;
+            gap:28px;
+            align-items:center;
+            margin-bottom:28px;
+        }
+        .hero-card{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            padding:28px;border-radius:16px;backdrop-filter:blur(6px);
+            box-shadow:0 10px 30px rgba(2,6,23,0.6);
+        }
+        h1{margin:0 0 10px 0;font-size:34px;line-height:1.02}
+        p.lead{color:var(--muted);margin:0 0 18px}
+        .search{
+            display:flex;gap:10px;
+        }
+        .search input{
+            flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);
+            background:transparent;color:inherit;font-size:15px;
+            outline:none;
+        }
+        .search button{padding:10px 14px;border-radius:12px;border:0;background:var(--accent);color:#081226;font-weight:700}
+
+        .hero-right{
+            display:grid;gap:12px;
+        }
+        .dish{
+            display:flex;gap:12px;align-items:center;background:var(--card);padding:12px;border-radius:12px;
+        }
+        .dish img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+        .dish h4{margin:0;font-size:15px}
+        .dish p{margin:0;color:var(--muted);font-size:13px}
+
+        /* Menu grid */
+        .menu-grid{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 28px;
+        }
+        .menu-item{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center;
+            transition:transform .18s ease, box-shadow .18s ease;
+        }
+        .menu-item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+        .menu-item img{width:84px;height:64px;border-radius:8px;object-fit:cover}
+        .menu-item .meta{flex:1}
+        .price{font-weight:700;color:var(--accent)}
+
+        /* gallery */
+        .gallery{
+            display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:28px;
+        }
+        .gallery img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+
+        /* footer / contact */
+        .contact{
+            background:var(--glass);padding:18px;border-radius:12px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+        }
+        .contact form{flex:1;display:flex;gap:8px;align-items:center}
+        .contact input, .contact textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:10px;color:inherit;outline:none}
+        .contact button{background:var(--accent);border:0;padding:10px 12px;border-radius:10px;font-weight:700;color:#081226}
+
+        /* small screens */
+        @media (max-width:900px){
+            .hero{grid-template-columns:1fr; }
+            .gallery{grid-template-columns:1fr; }
+            nav .nav-links{display:none}
+        }
+        footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a class="brand" href="#">
+                <div class="logo">D</div>
+                <div>
+                    <div style="font-weight:800">Delish</div>
+                    <div style="font-size:12px;color:var(--muted)">Tasty. Fresh. Fast.</div>
+                </div>
+            </a>
+
+            <nav>
+                <div class="nav-links" aria-hidden="true">
+                    <a class="btn" href="#menu">Menu</a>
+                    <a class="btn" href="#about">About</a>
+                    <a class="btn" href="#gallery">Gallery</a>
+                </div>
+                <a class="cta" href="#order">Order Now</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-card">
+                    <h1>Handmade flavors. Local ingredients.</h1>
+                    <p class="lead">Fast delivery and easy ordering. Explore seasonal dishes and chef's specials curated daily.</p>
+
+                    <div class="search" role="search" aria-label="Search dishes">
+                        <input id="search" type="search" placeholder="Search dishes, cuisines or ingredients" />
+                        <button id="searchBtn" aria-label="Search">Search</button>
+                    </div>
+
+                    <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+                        <div style="background:var(--glass);padding:8px 10px;border-radius:10px;color:var(--muted)">Free delivery over $25</div>
+                        <div style="background:var(--glass);padding:8px 10px;border-radius:10px;color:var(--muted)">Open: 10:00 — 22:00</div>
+                        <div style="background:var(--glass);padding:8px 10px;border-radius:10px;color:var(--muted)">Pickup & Dine-in</div>
+                    </div>
+                </div>
+
+                <aside class="hero-right">
+                    <div class="dish">
+                        <img src="https://images.unsplash.com/photo-1604908177522-0a17b0f36b75?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8ccfde9a6f2b9d3e6d7a6b9f2e6b9139" alt="Featured dish">
+                        <div>
+                            <h4>Truffle Mushroom Pasta</h4>
+                            <p>$14 · creamy, garlic, parmesan</p>
+                        </div>
+                    </div>
+
+                    <div class="dish">
+                        <img src="https://images.unsplash.com/photo-1546069901-eacef0df6022?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8efd96b7b6c5e3b376df0f8f0ea9ef9f" alt="Featured dish">
+                        <div>
+                            <h4>Charred Chicken Bowl</h4>
+                            <p>$12 · greens, citrus glaze</p>
+                        </div>
+                    </div>
+
+                    <div class="dish" style="justify-content:center">
+                        <a class="cta" href="#menu">See Full Menu</a>
+                    </div>
+                </aside>
+            </section>
+
+            <section id="menu">
+                <h2 style="margin:0 0 12px 0">Popular right now</h2>
+                <p class="lead">Quick picks from our kitchen — favorites from customers.</p>
+
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items (sample) -->
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1604908177522-0a17b0f36b75?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8ccfde9a6f2b9d3e6d7a6b9f2e6b9139" alt="">
+                        <div class="meta">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <div style="font-weight:700">Truffle Mushroom Pasta</div>
+                                    <div style="font-size:13px;color:var(--muted)">Creamy, garlic, parmesan</div>
+                                </div>
+                                <div class="price">$14</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1555992336-03a23c0920c5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2f1f9bd66b9d6bfa5d7b8c7e7a4b7c8b" alt="">
+                        <div class="meta">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <div style="font-weight:700">Charred Chicken Bowl</div>
+                                    <div style="font-size:13px;color:var(--muted)">Greens & citrus glaze</div>
+                                </div>
+                                <div class="price">$12</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1512058564366-c9e3c1b7a0f4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7b6f2b7a9d6c4e5f7a1b2c3d4e5f6a" alt="">
+                        <div class="meta">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <div style="font-weight:700">Spicy Tuna Roll</div>
+                                    <div style="font-size:13px;color:var(--muted)">Wasabi aioli</div>
+                                </div>
+                                <div class="price">$11</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7cbb8e0d8e0c4b6b7c1d4a5e3f9c2b4a" alt="">
+                        <div class="meta">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <div style="font-weight:700">BBQ Pulled Pork Burger</div>
+                                    <div style="font-size:13px;color:var(--muted)">Smoky & tangy</div>
+                                </div>
+                                <div class="price">$13</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="gallery" style="margin-top:12px">
+                <h2 style="margin:0 0 12px 0">Gallery</h2>
+                <div class="gallery" aria-hidden="false">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=01bfa8f76e2b9c7c3aee6a3c1b1b8c1b" alt="Plate 1">
+                    <div style="display:grid;gap:12px">
+                        <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=0198f2b6e1b2c3d4e5f6a7b8c9d0e1f2" alt="Plate 2">
+                        <img src="https://images.unsplash.com/photo-1604908177254-0a77b0f36b75?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=ba7c8d9e6f0a1b2c3d4e5f6a7b8c9d0e" alt="Plate 3">
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" style="margin-top:18px;">
+                <h2>About Delish</h2>
+                <p class="lead">Small kitchen, big flavors. We source seasonal produce from local farms and prepare every order with care.</p>
+
+                <div class="contact" style="margin-top:12px">
+                    <div style="min-width:220px">
+                        <strong>Visit</strong>
+                        <div style="color:var(--muted);font-size:14px">123 Flavor Street, Foodtown</div>
+                        <div style="margin-top:8px"><strong>Hours</strong><div style="color:var(--muted);font-size:14px">10:00 — 22:00 daily</div></div>
+                    </div>
+
+                    <form id="contactForm" onsubmit="return false;">
+                        <input id="name" type="text" placeholder="Your name" required>
+                        <input id="email" type="email" placeholder="Email" required>
+                        <button id="sendBtn">Send</button>
+                    </form>
+                </div>
+            </section>
+
+            <footer>
+                <div style="margin-top:18px">© <span id="year"></span> Delish — Built for taste. • <a href="#" style="color:var(--muted);text-decoration:none">Privacy</a></div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Simple interactions: search, contact submit, set year.
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.getElementById('searchBtn').addEventListener('click', function(){
+            const q = document.getElementById('search').value.trim();
+            if (!q) {
+                alert('Enter a search term (e.g., "pasta", "vegan")');
+                return;
+            }
+            // For demo: filter by title words in menu items
+            const items = Array.from(document.querySelectorAll('.menu-item'));
+            let found = false;
+            items.forEach(it=>{
+                const txt = it.textContent.toLowerCase();
+                const show = txt.includes(q.toLowerCase());
+                it.style.display = show ? '' : 'none';
+                if (show) found = true;
+            });
+            if (!found) alert('No matches found. Try another term.');
+        });
+
+        document.getElementById('sendBtn').addEventListener('click', function(e){
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            if (!name || !email) {
+                alert('Please enter name and email.');
+                return;
+            }
+            // Demo success message
+            alert('Thanks, ' + name + '! We will contact you at ' + email + '.');
+            document.getElementById('contactForm').reset();
+        });
+    </script>
+</body>
+</html></form></article></div>
